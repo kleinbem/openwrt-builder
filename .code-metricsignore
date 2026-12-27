@@ -1,0 +1,2 @@
+# Static binary/config overlays excluded from code-metrics hotspots
+files/
