@@ -7,7 +7,7 @@ High-level firmware build pipeline for `openwrt-builder`.
 ```mermaid
 flowchart LR
   Profiles["profiles/*.conf (Board, Builder URL, SHA256, Packages)"] --> Build["build.sh (Download, Verify, Overlay, make image)"]
-  Files["files/common/ + files/<profile>/"] --> Build
+  Files["files/common/ + files/{profile}/"] --> Build
   Build --> Images["dist/ (Flashing Images)"]
   Just["Justfile + Dockerfile"] --> Build
 ```
