@@ -27,8 +27,8 @@ fi
 SECRET_TMP=""
 OVERLAY_DIR=""
 cleanup() {
-    [ -n "$OVERLAY_DIR" ] && rm -rf "$OVERLAY_DIR"
-    [ -n "$SECRET_TMP" ] && rm -rf "$SECRET_TMP"
+    if [ -n "$OVERLAY_DIR" ]; then rm -rf "$OVERLAY_DIR"; fi
+    if [ -n "$SECRET_TMP" ]; then rm -rf "$SECRET_TMP"; fi
 }
 trap cleanup EXIT
 trap 'cleanup; trap - INT; kill -INT $$' INT
