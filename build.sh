@@ -31,8 +31,8 @@ cleanup() {
     if [ -n "$SECRET_TMP" ]; then rm -rf "$SECRET_TMP" || true; fi
 }
 trap cleanup EXIT
-trap 'cleanup; trap - INT; kill -INT $$' INT
-trap 'cleanup; trap - TERM; kill -TERM $$' TERM
+trap 'trap "" INT TERM; cleanup; trap - INT; kill -INT $$' INT
+trap 'trap "" INT TERM; cleanup; trap - TERM; kill -TERM $$' TERM
 
 PROFILE_CONFIG="profiles/${PROFILE_NAME}.conf"
 
