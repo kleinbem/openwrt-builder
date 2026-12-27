@@ -15,6 +15,25 @@ if [ -z "$PROFILE_NAME" ]; then
     exit 1
 fi
 
+if [[ ! "$PROFILE_NAME" =~ ^[A-Za-z0-9_.-]+$ ]] || [[ "$PROFILE_NAME" == *..* ]]; then
+    echo "❌ Error: Invalid profile name '$PROFILE_NAME'." >&2
+    exit 1
+fi
+if [ -n "$DEVICE_NAME" ] && { [[ ! "$DEVICE_NAME" =~ ^[A-Za-z0-9_.-]+$ ]] || [[ "$DEVICE_NAME" == *..* ]]; }; then
+    echo "❌ Error: Invalid device name '$DEVICE_NAME'." >&2
+    exit 1
+fi
+
+SECRET_TMP=""
+OVERLAY_DIR=""
+cleanup() {
+    if [ -n "$OVERLAY_DIR" ]; then rm -rf "$OVERLAY_DIR" || true; fi
+    if [ -n "$SECRET_TMP" ]; then rm -rf "$SECRET_TMP" || true; fi
+}
+trap cleanup EXIT
+trap 'trap "" INT TERM; cleanup; trap - INT; kill -INT $$' INT
+trap 'trap "" INT TERM; cleanup; trap - TERM; kill -TERM $$' TERM
+
 PROFILE_CONFIG="profiles/${PROFILE_NAME}.conf"
 
 if [ ! -f "$PROFILE_CONFIG" ]; then
@@ -75,7 +94,6 @@ elif [ -f "$SECRETS_FILE" ] && [ -f "$DECRYPT_SCRIPT" ]; then
     echo "🔐 Secrets file found. Decrypting to a temp dir, merged below..."
 
     SECRET_TMP=$(mktemp -d)
-    trap 'rm -rf "$SECRET_TMP"' EXIT
 
     "$DECRYPT_SCRIPT" "$SECRETS_FILE" "$SECRET_TMP"
 
@@ -106,7 +124,7 @@ echo "[2/5] Merging Files..."
 # secrets, so it goes on exit like the decrypt dir.
 rm -rf files_overlay
 mkdir -p files_overlay
-trap 'rm -rf "$PWD/files_overlay" ${SECRET_TMP:+"$SECRET_TMP"}' EXIT
+OVERLAY_DIR="$PWD/files_overlay"
 
 # Layer 1: Common files (SSH keys, etc.)
 if [ -d "../files/common" ]; then

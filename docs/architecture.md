@@ -19,7 +19,7 @@ flowchart LR
 | `build.sh` | Main ImageBuilder runner: fetches the release archive, verifies `BUILDER_SHA256`, overlays `files/`, and builds firmware images. | `build.sh` |
 | `profiles/` | Per-board build definitions (`BOARD`, `BUILDER_URL`, `BUILDER_SHA256`, `PACKAGES`, optional `DISABLED_SERVICES` and `IMAGE_MAX_BYTES`). | `profiles/` |
 | `files/` | Committed filesystem overlays (`files/common/` applied to every image, `files/<profile>/` per target). | `files/` |
-| `Justfile`, `Dockerfile`, `shell.nix`, `scripts/` | Containerized build entrypoints and helper scripts. | `Justfile`, `Dockerfile`, `shell.nix` |
+| `Justfile`, `Dockerfile`, `shell.nix`, `scripts/`, `tests/` | Containerized build entrypoints, helper scripts, and hermetic CLI/security tests (`tests/test-build.sh`). | `Justfile`, `Dockerfile`, `shell.nix`, `tests/test-build.sh` |
 
 ## Invariants
 
